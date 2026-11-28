@@ -3,7 +3,7 @@ from .model.device_config import DeviceConfig
 API_URL = "https://trustsmartcloud2.com/ics2000_api"
 device_configs: dict[int, DeviceConfig] = {
     1: DeviceConfig(
-        model_name="APC3-2300R KAKU 443MHz Smartplug",
+        model_name="KAKU 433MHz switch",
         on_off_function=0,
     ),
     2: DeviceConfig(  # DeviceType 2 uses 0 to 15 for dim values
@@ -54,15 +54,15 @@ device_configs: dict[int, DeviceConfig] = {
     ),
     13: DeviceConfig(
         disabled=True,
-        model_name="Wall mounted remote control AYCT_202",
+        model_name="Chime",
     ),
     14: DeviceConfig(
         disabled=True,
-        model_name="Ambient light sensor",
+        model_name="Dusk sensor",
     ),
     15: DeviceConfig(
         disabled=True,
-        model_name="Dusk sensor",
+        model_name="AYCT-202 remote control",
     ),
     16: DeviceConfig(
         disabled=True,
@@ -136,23 +136,29 @@ device_configs: dict[int, DeviceConfig] = {
         disabled=True,
         model_name="Unkown Zigbee device",
     ),
-    33: DeviceConfig(  # 0 for onOff not working, maybe this,
-        model_name="Zigbee (ledvance) smart plug",
+    33: DeviceConfig(
+        model_name="Zigbee switch",
         on_off_function=3,
     ),
     34: DeviceConfig(  # not tested
-        model_name="Dimmable",
+        model_name="Zigbee dimmer",
         on_off_function=3,
         dim_function=4,
+        max_brightness=254,
     ),
     35: DeviceConfig(
-        model_name="Zigbee RGB Light",
-    ),
-    36: DeviceConfig(
-        model_name="Zigbee (ledvance) dimmable with color temperature",
+        model_name="Zigbee RGB light",
         on_off_function=3,
         dim_function=4,
         color_temperature_function=9,
+        max_brightness=254,
+    ),
+    36: DeviceConfig(
+        model_name="Zigbee tunable white light",
+        on_off_function=3,
+        dim_function=4,
+        color_temperature_function=9,
+        max_brightness=254,
     ),
     37: DeviceConfig(
         disabled=True,
@@ -167,12 +173,13 @@ device_configs: dict[int, DeviceConfig] = {
         model_name="Zigbee light link remote",
     ),
     40: DeviceConfig(
-        model_name="KAKU dimmable lightbulb",
+        model_name="Zigbee light",
         on_off_function=3,
         dim_function=4,
+        max_brightness=254,
     ),
     41: DeviceConfig(  # same as 33
-        model_name="Zigbee (ledvance) smart plug",
+        model_name="Zigbee socket",
         on_off_function=3,
     ),
     42: DeviceConfig(
@@ -193,20 +200,102 @@ device_configs: dict[int, DeviceConfig] = {
     ),
     46: DeviceConfig(
         disabled=True,
-        model_name="Zigbee light group",
+        model_name="Zigbee temperature and humidity sensor",
     ),
     47: DeviceConfig(
         disabled=True,
-        model_name="Zigbee fire angel sensor",
+        model_name="Zigbee carbon monoxide sensor",
     ),
     48: DeviceConfig(
-        model_name="KAKU group with dimmable lightbulb",
+        model_name="Zigbee light group",
         on_off_function=3,
         dim_function=4,
+        max_brightness=254,
     ),
-    238: DeviceConfig(disabled=True, model_name="P1 Module"),
-    240: DeviceConfig(disabled=True, model_name="Alarm Module"),
-    241: DeviceConfig(disabled=True, model_name="IPCam Module"),
-    242: DeviceConfig(disabled=True, model_name="Geofencing Module"),
-    243: DeviceConfig(disabled=True, model_name="System Module"),
+    49: DeviceConfig(
+        disabled=True,
+        model_name="Zigbee FireAngel sensor",
+    ),
+    50: DeviceConfig(
+        disabled=True,
+        model_name="ACDB-8000A doorbell",
+    ),
+    51: DeviceConfig(
+        disabled=True,
+        model_name="Forest Shuttle actuator",
+    ),
+    52: DeviceConfig(
+        disabled=True,
+        model_name="Forest 5121 actuator",
+    ),
+    53: DeviceConfig(
+        model_name="Zigbee built-in switch",
+        on_off_function=3,
+    ),
+    54: DeviceConfig(
+        model_name="Zigbee built-in dimmer",
+        on_off_function=3,
+        dim_function=4,
+        max_brightness=254,
+    ),
+    55: DeviceConfig(
+        disabled=True,
+        model_name="AYCT-303 remote control",
+    ),
+    56: DeviceConfig(
+        disabled=True,
+        model_name="Actuator with slider",
+    ),
+    57: DeviceConfig(
+        model_name="Rotary dimmer with Matter",
+        on_off_function=0,
+        dim_function=1,
+        max_brightness=15,
+    ),
+    58: DeviceConfig(
+        disabled=True,
+        model_name="TSH actuator with Matter",
+    ),
+    59: DeviceConfig(
+        model_name="Zigbee socket dimmer",
+        on_off_function=3,
+        dim_function=4,
+        max_brightness=254,
+    ),
+    65: DeviceConfig(
+        disabled=True,
+        model_name="Motion Blinds lift",
+    ),
+    66: DeviceConfig(
+        disabled=True,
+        model_name="Motion Blinds tilt and lift",
+    ),
+    67: DeviceConfig(
+        disabled=True,
+        model_name="Motion Blinds tilt",
+    ),
+    238: DeviceConfig(
+        disabled=True,
+        model_name="P1 Module",
+    ),
+    240: DeviceConfig(
+        disabled=True,
+        model_name="Alarm Module",
+    ),
+    241: DeviceConfig(
+        disabled=True,
+        model_name="IPCam Module",
+    ),
+    242: DeviceConfig(
+        disabled=True,
+        model_name="Geofencing Module",
+    ),
+    243: DeviceConfig(
+        disabled=True,
+        model_name="System Module",
+    ),
+    244: DeviceConfig(
+        disabled=True,
+        model_name="Weather module",
+    ),
 }
