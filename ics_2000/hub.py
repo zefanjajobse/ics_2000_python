@@ -149,7 +149,7 @@ class Hub:
                 status=device.get("status", {}),
                 data=device.get("data", {}),
             )
-            device_config = device_configs[device_data.device]
+            device_config = device_configs.get(device_data.device)
             if device_config is None:
                 self.devices.append(
                     SwitchDevice(
