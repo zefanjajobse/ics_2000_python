@@ -4,6 +4,7 @@ from datetime import datetime
 
 import requests
 
+from ics_2000.entities.scene import Scene
 from ics_2000.exceptions import (
     InvalidAuthException,
     InvalidHomeException,
@@ -96,7 +97,7 @@ class Hub:
         self.home_id = home.get("home_id")
         self.home_name = home.get("home_name")
 
-    def get_raw_devices_data(self, decrypt_data, decrypt_status) -> list:
+    def get_raw_devices_data(self, decrypt_data, decrypt_status) -> tuple[list, list]:
         if self.aes_key is None or self.mac is None:
             raise InvalidMacOrAuthException()
 
@@ -111,11 +112,15 @@ class Hub:
             },
         )
         data = []
+        scenes = []
         for device in device_info.json():
             current_device = self.format_device_data(
                 device, decrypt_data, decrypt_status
             )
             current_device["isGroup"] = "group" in current_device.keys()
+
+            if "scene" in current_device["data"].keys():
+                scenes.append(current_device)
 
             if (
                 "module" in current_device["data"].keys()
@@ -129,16 +134,50 @@ class Hub:
                 del current_device["data"]["group"]
                 data.append(current_device)
 
+        return data, scenes
+
+    def get_devices_and_scenes(
+        self, scenes=None
+    ) -> list[
+        Device | DimDevice | SwitchDevice | ColorTemperatureDevice | BlindDevice | Scene
+    ]:
+        entities, scenes = self.get_raw_devices_data(True, False)
+        scene_data = self.get_scenes(scenes)
+        entity_data = self.get_devices(entities)
+        return scene_data + entity_data
+
+    def get_scenes(self, scenes=None) -> list[Scene]:
+        """Gets all scenes on the hub"""
+        if self.home_id is None:
+            raise NoHomeSelectedException()
+
+        if scenes is None:
+            _, scenes = self.get_raw_devices_data(True, False)
+        data = []
+        for device in scenes:
+            device_data = DeviceData(
+                home_id=self.home_id,
+                name=device["data"]["scene"]["name"],
+                id=device["data"]["scene"]["id"],
+                device=0,
+                isGroup=device.get("isGroup", False),
+                status=device.get("status", {}),
+                data=device.get("data", {}),
+            )
+            scene_data = Scene(self, device_data)
+            data.append(scene_data)
         return data
 
     def get_devices(
         self,
+        entities=None,
     ) -> list[Device | DimDevice | SwitchDevice | ColorTemperatureDevice | BlindDevice]:
         """Gets all devices connected to the hub"""
         if self.home_id is None:
             raise NoHomeSelectedException()
 
-        entities = self.get_raw_devices_data(True, False)
+        if entities is None:
+            entities, _ = self.get_raw_devices_data(True, False)
         for device in entities:
             device_data = DeviceData(
                 home_id=self.home_id,
@@ -424,7 +463,7 @@ class Hub:
             json.dump(devices, f, indent=2)
 
     def get_p1_entity_id(self):
-        raw_devices_data = self.get_raw_devices_data(True, False)
+        raw_devices_data, _ = self.get_raw_devices_data(True, False)
         p1_entity = next(
             (
                 d
@@ -434,3 +473,7 @@ class Hub:
             None,
         )
         return p1_entity.get("id") if p1_entity else None
+
+    def run_scene(self, entityId: int, send_local: bool):
+        command = self.create_command(entityId, 0, 1, Entity_Type.Scene)
+        return self.send_command(command, send_local)
