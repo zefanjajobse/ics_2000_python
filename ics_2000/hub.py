@@ -38,6 +38,8 @@ class Hub:
 
     def __init__(self, email: str, password: str):
         self.homes = []
+        self.scenes: list[Scene] = []
+        """List of all scenes"""
         self.devices: list[
             Device | DimDevice | SwitchDevice | ColorTemperatureDevice | BlindDevice
         ] = []
@@ -153,7 +155,7 @@ class Hub:
 
         if scenes is None:
             _, scenes = self.get_raw_devices_data(True, False)
-        data = []
+        self.scenes = []
         for device in scenes:
             device_data = DeviceData(
                 home_id=self.home_id,
@@ -165,8 +167,8 @@ class Hub:
                 data=device.get("data", {}),
             )
             scene_data = Scene(self, device_data)
-            data.append(scene_data)
-        return data
+            self.scenes.append(scene_data)
+        return self.scenes
 
     def get_devices(
         self,
